@@ -20,7 +20,6 @@
     }
   ],
   "shortcuts": [
-    { "name": "Calculator", "url": "/tools/calculator" },
     { "name": "Shopping List", "url": "/tools/shopping-list" },
     { "name": "JSON Formatter", "url": "/tools/json-formatter" },
     { "name": "XML Formatter", "url": "/tools/xml-formatter" }
