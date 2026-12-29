@@ -3,6 +3,7 @@ import { render } from "astro:content";
 import { getNotes } from "../../lib/content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Tag from "../../components/ui/Tag.astro";
+import { article, breadcrumbs } from "../../lib/schema";
 import { formatDate } from "../../lib/utils";
 
 export async function getStaticPaths() {
@@ -17,9 +18,18 @@ const { note } = Astro.props;
 const { Content } = await render(note);
 ---
 
-<BaseLayout title={note.data.title} description={note.data.description}>
+<BaseLayout
+  title={note.data.title}
+  description={note.data.description}
+  published={note.data.date}
+  markdown={`/notes/${note.id}.md`}
+  schema={[
+    article(note.data, new URL(Astro.url.pathname, Astro.site)),
+    breadcrumbs("Notes", "/notes/", note.data.title),
+  ]}
+>
   <article class="py-12 sm:py-16">
-    <a href="/notes" class="text-sm text-ink/50 hover:text-red">&larr; notes</a>
+    <a href="/notes/" class="text-sm text-ink/50 hover:text-red">&larr; notes</a>
 
     <h1 class="mt-4 text-2xl font-bold">{note.data.title}</h1>
     <p class="mt-2 font-mono text-xs text-ink/50">{formatDate(note.data.date)}</p>

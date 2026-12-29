@@ -8,10 +8,27 @@ import Footer from "../components/layout/Footer.astro";
 interface Props {
   title: string;
   description: string;
+  /** Sharing picture. Without one, the site's own is used. */
+  image?: { src: string; width: number; height: number; alt: string };
+  /** Set for articles only. */
+  published?: Date;
+  noindex?: boolean;
+  /** Address of the same page as Markdown, if there is one. */
+  markdown?: string;
+  /** schema.org items for this page (see lib/schema.ts). */
+  schema?: object[];
 }
 
-const { title, description } = Astro.props;
-const pageTitle = title === "daison.dev" ? title : `${title} — daison.dev`;
+const {
+  title,
+  description,
+  image = { src: "/og.jpg", width: 1200, height: 630, alt: "Daison Thomas, software developer" },
+  published,
+  noindex = false,
+  markdown,
+  schema = [],
+} = Astro.props;
+const pageTitle = Astro.url.pathname === "/" ? title : `${title} — daison.dev`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -38,7 +55,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="canonical" href={canonicalURL} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
 
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -46,20 +64,32 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="daison.dev" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={published ? "article" : "website"} />
+    <meta property="og:site_name" content="daison.dev" />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
 
-    <meta property="og:image" content={new URL("/og.png", Astro.site)} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content={new URL(image.src, Astro.site)} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta property="og:image:alt" content={image.alt} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
 
     <meta name="generator" content={Astro.generator} />
+    {
+      schema.length > 0 && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": schema }).replaceAll("<", "\\u003c")}
+        />
+      )
+    }
   </head>
   <body class="paper pb-11 sm:pb-0">
     <div class="margin-line" aria-hidden="true"></div>

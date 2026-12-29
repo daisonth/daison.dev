@@ -7,14 +7,14 @@ import { formatDate } from "../../lib/utils";
 const projects = await getProjects();
 ---
 
-<BaseLayout title="Projects" description="Things I'm building or have built.">
+<BaseLayout title="Projects" description="Projects by Daison Thomas: the problem behind each one, what it does, and the decisions that went into it.">
   <section class="py-12 sm:py-16">
     <h1 class="text-2xl font-bold">Projects</h1>
     <ul class="mt-10 flex flex-col divide-y divide-ink/15 border-t border-b border-ink/15">
       {
         projects.map((project) => (
           <li class="py-6">
-            <a href={`/projects/${project.id}`} class="group block">
+            <a href={`/projects/${project.id}/`} class="group block">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 class="text-lg font-semibold group-hover:text-red">{project.data.title}</h2>
                 <span class="font-mono text-xs text-ink/50">{formatDate(project.data.date)}</span>

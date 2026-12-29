@@ -16,9 +16,9 @@ export async function getSections() {
   const [projects, notes] = await Promise.all([getProjects(), getNotes()]);
   return [
     { href: "/", label: "home" },
-    ...(projects.length ? [{ href: "/projects", label: "projects" }] : []),
-    ...(notes.length ? [{ href: "/notes", label: "notes" }] : []),
-    { href: "/tools", label: "tools" },
-    { href: "/contact", label: "contact" },
+    ...(projects.length ? [{ href: "/projects/", label: "projects" }] : []),
+    ...(notes.length ? [{ href: "/notes/", label: "notes" }] : []),
+    { href: "/tools/", label: "tools" },
+    { href: "/contact/", label: "contact" },
   ];
 }

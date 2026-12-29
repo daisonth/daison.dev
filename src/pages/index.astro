@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getNotes, getProjects } from "../lib/content";
+import { person, website } from "../lib/schema";
 import { formatDate } from "../lib/utils";
 
 // The newest project gets the room; the others are a line each.
@@ -10,8 +11,9 @@ const notes = (await getNotes()).slice(0, 3);
 ---
 
 <BaseLayout
-  title="daison.dev"
-  description="Daison Thomas, software developer. Projects, notes, and a small library of free, ad-free tools."
+  title="Daison Thomas, software developer"
+  description="Daison Thomas is a software developer. See WhoPacked, SubtleUX, the ACL Sons shop, and a few free tools with no ads and no tracking."
+  schema={[website, person]}
 >
   <section class="pt-16 pb-12 sm:pt-24 sm:pb-16">
     <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Daison Thomas</h1>
@@ -23,7 +25,7 @@ const notes = (await getNotes()).slice(0, 3);
   {
     first && (
       <section class="border-t border-ink/15 py-12">
-        <a href={`/projects/${first.id}`} class="group block">
+        <a href={`/projects/${first.id}/`} class="group block">
           {first.data.image && (
             <Image
               src={first.data.image}
@@ -48,7 +50,7 @@ const notes = (await getNotes()).slice(0, 3);
         {
           others.map((project) => (
             <li>
-              <a href={`/projects/${project.id}`} class="group block">
+              <a href={`/projects/${project.id}/`} class="group block">
                 <span class="underline group-hover:text-red">{project.data.title}</span>
                 <span class="mt-1 block text-sm leading-6 text-ink/70">{project.data.description}</span>
               </a>
@@ -56,7 +58,7 @@ const notes = (await getNotes()).slice(0, 3);
           ))
         }
         <li>
-          <a href="/tools" class="group block">
+          <a href="/tools/" class="group block">
             <span class="underline group-hover:text-red">Small tools</span>
             <span class="mt-1 block text-sm leading-6 text-ink/70">Five things I needed myself. Free, no ads, no tracking.</span>
           </a>
@@ -71,7 +73,7 @@ const notes = (await getNotes()).slice(0, 3);
           <ul class="mt-4 flex flex-col gap-6">
             {notes.map((note) => (
               <li>
-                <a href={`/notes/${note.id}`} class="group block">
+                <a href={`/notes/${note.id}/`} class="group block">
                   <span class="underline group-hover:text-red">{note.data.title}</span>
                   <span class="mt-1 block text-sm leading-6 text-ink/70">{formatDate(note.data.date)}</span>
                 </a>

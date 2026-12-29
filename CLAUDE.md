@@ -1,7 +1,8 @@
 # daison.dev
 
-Personal site for Daison (hello@daison.dev). Minimal, raw, DIY, no-nonsense —
-not a portfolio aimed at getting hired. This repo is **only the shell
+Personal site for Daison (hello@daison.dev). Minimal, raw, DIY, no-nonsense.
+It shows real work to the public and to companies that might hire: low-key,
+no technology lists, the problem and the decisions first. This repo is **only the shell
 site**: home, projects, notes, tools (index/landing page), contact.
 
 **Tool scope split:** simple, pure-frontend tools (calculator, unit
@@ -144,13 +145,17 @@ deploy. `wrangler` itself is a devDependency so `npx wrangler deploy
 - New project: add a `.md` file to `src/content/projects/` with `title`,
   `description`, `date`, `status` (`active` / `shipped` / `archived`), and
   optional `url` / `repo` / `tags`.
-- **Projects and notes are deliberately disabled for now** (as of
-  2026-10-03): both `/projects` and `/notes` nav links are removed from
-  `Nav.astro`, and both `src/content/{notes,projects}/` folders are empty —
-  the earlier placeholder entries (`hello.md`, `this-site.md`) were deleted
-  rather than left in, since their only purpose was making an empty listing
-  page look non-empty. The `src/pages/{notes,projects}/index.astro` and
-  `[slug].astro` routes themselves are untouched and still build fine
-  against an empty collection — only the nav entry point was removed. Add
-  the nav links back to `Nav.astro` once each section has at least one real
-  entry.
+- **Projects and notes appear in the nav by themselves** once they have a
+  published entry (`getSections` in `src/lib/content.ts`). Drafts are left out
+  of normal builds, but this repo is public, so don't push a draft that
+  shouldn't be read yet.
+
+## Being found
+
+- `sitemap.xml`, `robots.txt`, `llms.txt` and the `.md` copy of each project
+  and note are built from the same content as the pages. New entries need
+  nothing extra. A new tool does: add it to `src/lib/tools.ts`.
+- Every page needs its own title and a description that makes sense without
+  the page around it.
+- `src/pages/404.astro` must stay. Without it Cloudflare answers every unknown
+  address with the home page, and caches that as if it were the missing file.

@@ -1,10 +1,11 @@
 ---
 import { render } from "astro:content";
 import { getProjects } from "../../lib/content";
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Tag from "../../components/ui/Tag.astro";
 import Button from "../../components/ui/Button.astro";
+import { breadcrumbs, project as projectSchema } from "../../lib/schema";
 import { formatDate } from "../../lib/utils";
 
 export async function getStaticPaths() {
@@ -17,11 +18,24 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
+
+// JPEG at 1200 wide, because not every app that previews links can read WebP.
+const share = project.data.image && (await getImage({ src: project.data.image, width: 1200, format: "jpg" }));
+const page = new URL(Astro.url.pathname, Astro.site);
 ---
 
-<BaseLayout title={project.data.title} description={project.data.description}>
+<BaseLayout
+  title={project.data.title}
+  description={project.data.description}
+  image={share && { src: share.src, width: 1200, height: Number(share.attributes.height), alt: project.data.imageAlt }}
+  markdown={`/projects/${project.id}.md`}
+  schema={[
+    projectSchema(project.data, page, share && new URL(share.src, Astro.site)),
+    breadcrumbs("Projects", "/projects/", project.data.title),
+  ]}
+>
   <article class="py-12 sm:py-16">
-    <a href="/projects" class="text-sm text-ink/50 hover:text-red">&larr; projects</a>
+    <a href="/projects/" class="text-sm text-ink/50 hover:text-red">&larr; projects</a>
 
     <h1 class="mt-4 text-2xl font-bold">{project.data.title}</h1>
     <p class="mt-2 font-mono text-xs text-ink/50">{formatDate(project.data.date)}</p>

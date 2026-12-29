@@ -5,7 +5,7 @@ date: 2026-09-26
 status: active
 url: https://dev.aclsons.com
 repo: https://github.com/Aclsons/aclsons-go
-image: ../../assets/projects/aclsons.png
+image: ../../assets/projects/aclsons-shop.png
 imageAlt: The ACL Sons shop. A photo of nuts and dried fruit at the top, and the product categories below it.
 ---
 

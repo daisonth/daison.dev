@@ -7,14 +7,18 @@ import { formatDate } from "../../lib/utils";
 const notes = await getNotes();
 ---
 
-<BaseLayout title="Notes" description="Writing on whatever I'm into at the time.">
+<BaseLayout
+  title="Notes"
+  description="Notes by Daison Thomas on building software: what went wrong, what fixed it, and the small details."
+  noindex={notes.length === 0}
+>
   <section class="py-12 sm:py-16">
     <h1 class="text-2xl font-bold">Notes</h1>
     <ul class="mt-10 flex flex-col divide-y divide-ink/15 border-t border-b border-ink/15">
       {
         notes.map((note) => (
           <li class="py-6">
-            <a href={`/notes/${note.id}`} class="group block">
+            <a href={`/notes/${note.id}/`} class="group block">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 class="text-lg font-semibold group-hover:text-red">{note.data.title}</h2>
                 <span class="font-mono text-xs text-ink/50">{formatDate(note.data.date)}</span>
