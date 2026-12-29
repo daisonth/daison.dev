@@ -2,7 +2,8 @@
 
 Personal site for Daison (hello@daison.dev). Minimal, raw, DIY, no-nonsense.
 It shows real work to the public and to companies that might hire: low-key,
-no technology lists, the problem and the decisions first. This repo is **only the shell
+no technology lists. Project pages are written the way Daison would tell a friend
+about them: first person, plain words, no fixed sections or headings. This repo is **only the shell
 site**: home, projects, notes, tools (index/landing page), contact.
 
 **Tool scope split:** simple, pure-frontend tools (calculator, unit
