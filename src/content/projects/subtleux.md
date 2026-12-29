@@ -21,6 +21,6 @@ probably won't notice the clock. I like that it's there.
 You also won't find happy quotes from customers who don't exist. When something is an example, it says it's an
 example.
 
-And there's no form that sends your details off to who knows where. The button opens your own email app with the
-message already started, and you send it yourself. It's a bit old-fashioned, but it's one less thing that can break,
-and I don't end up storing anything about you on the site.
+And the form doesn't send your details off to who knows where. It opens your own email app with the message already
+written, and you press send yourself. It's a bit old-fashioned, but it's one less thing that can break, and the site
+never stores anything about you.
