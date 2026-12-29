@@ -4,6 +4,7 @@ description: An online shop for a family grain and spice business in Kerala, tra
 date: 2026-09-26
 status: active
 url: https://dev.aclsons.com
+repo: https://github.com/Aclsons/aclsons-go
 image: ../../assets/projects/aclsons.png
 imageAlt: The ACL Sons shop. A photo of nuts and dried fruit at the top, and the product categories below it.
 ---
