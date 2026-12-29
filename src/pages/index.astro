@@ -1,15 +1,85 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getNotes, getProjects } from "../lib/content";
+import { formatDate } from "../lib/utils";
+
+// The newest project gets the room; the others are a line each.
+const [first, ...others] = await getProjects();
+const notes = (await getNotes()).slice(0, 3);
 ---
 
 <BaseLayout
   title="daison.dev"
-  description="Personal site of Daison — projects, notes, and a small library of free, ad-free tools."
+  description="Daison Thomas, software developer. Projects, notes, and a small library of free, ad-free tools."
 >
-  <section class="flex min-h-[70dvh] flex-col justify-center py-12 sm:py-16">
-    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">daison</h1>
-    <p class="mt-4 max-w-md text-ink/70">
-      Software, written and shipped in the open. This is the notebook.
+  <section class="pt-16 pb-12 sm:pt-24 sm:pb-16">
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Daison Thomas</h1>
+    <p class="mt-8 max-w-xl text-ink/80">
+      I'm a software developer. I like finding out what's actually wrong, fixing that, and then going back for the small things.
     </p>
   </section>
+
+  {
+    first && (
+      <section class="border-t border-ink/15 py-12">
+        <a href={`/projects/${first.id}`} class="group block">
+          {first.data.image && (
+            <Image
+              src={first.data.image}
+              alt={first.data.imageAlt}
+              widths={[480, 860, 1720]}
+              sizes="(min-width: 60rem) 53rem, 100vw"
+              loading="eager"
+              class="h-auto w-full border border-ink/30"
+            />
+          )}
+          <h2 class="mt-6 text-2xl font-bold group-hover:text-red">{first.data.title}</h2>
+          <p class="mt-2 max-w-xl text-ink/80">{first.data.description}</p>
+        </a>
+      </section>
+    )
+  }
+
+  <div class="grid gap-x-12 border-t border-ink/15 sm:grid-cols-2">
+    <section class="py-10">
+      <h2 class="font-bold">Also</h2>
+      <ul class="mt-4 flex flex-col gap-6">
+        {
+          others.map((project) => (
+            <li>
+              <a href={`/projects/${project.id}`} class="group block">
+                <span class="underline group-hover:text-red">{project.data.title}</span>
+                <span class="mt-1 block text-sm leading-6 text-ink/70">{project.data.description}</span>
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href="/tools" class="group block">
+            <span class="underline group-hover:text-red">Small tools</span>
+            <span class="mt-1 block text-sm leading-6 text-ink/70">Five things I needed myself. Free, no ads, no tracking.</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    {
+      notes.length > 0 && (
+        <section class="border-t border-ink/15 py-10 sm:border-t-0">
+          <h2 class="font-bold">Notes</h2>
+          <ul class="mt-4 flex flex-col gap-6">
+            {notes.map((note) => (
+              <li>
+                <a href={`/notes/${note.id}`} class="group block">
+                  <span class="underline group-hover:text-red">{note.data.title}</span>
+                  <span class="mt-1 block text-sm leading-6 text-ink/70">{formatDate(note.data.date)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
 </BaseLayout>

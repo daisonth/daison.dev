@@ -15,10 +15,12 @@ const notes = defineCollection({
 
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    image: image().optional(),
+    imageAlt: z.string().default(""),
     status: z.enum(["active", "shipped", "archived"]).default("active"),
     url: z.url().optional(),
     repo: z.url().optional(),

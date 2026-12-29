@@ -1,13 +1,9 @@
 ---
 import ThemeToggle from "../ui/ThemeToggle.astro";
+import { getSections } from "../../lib/content";
 
-// Projects and notes are deliberately left out of the nav until each has
-// at least one real entry — no point linking to an empty listing page.
-const links = [
-  { href: "/", label: "home" },
-  { href: "/tools", label: "tools" },
-  { href: "/contact", label: "contact" },
-];
+// Projects and notes appear by themselves once they have a real entry (see lib/content.ts).
+const links = await getSections();
 
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));

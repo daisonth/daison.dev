@@ -1,11 +1,12 @@
 ---
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
+import { getNotes } from "../../lib/content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Tag from "../../components/ui/Tag.astro";
 import { formatDate } from "../../lib/utils";
 
 export async function getStaticPaths() {
-  const notes = await getCollection("notes", ({ data }) => !data.draft);
+  const notes = await getNotes();
   return notes.map((note) => ({
     params: { slug: note.id },
     props: { note },

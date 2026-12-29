@@ -1,12 +1,10 @@
 ---
-import { getCollection } from "astro:content";
+import { getNotes } from "../../lib/content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Tag from "../../components/ui/Tag.astro";
 import { formatDate } from "../../lib/utils";
 
-const notes = (await getCollection("notes", ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
+const notes = await getNotes();
 ---
 
 <BaseLayout title="Notes" description="Writing on whatever I'm into at the time.">

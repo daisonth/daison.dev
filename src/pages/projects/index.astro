@@ -1,12 +1,10 @@
 ---
-import { getCollection } from "astro:content";
+import { getProjects } from "../../lib/content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Tag from "../../components/ui/Tag.astro";
 import { formatDate } from "../../lib/utils";
 
-const projects = (await getCollection("projects")).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
+const projects = await getProjects();
 ---
 
 <BaseLayout title="Projects" description="Things I'm building or have built.">

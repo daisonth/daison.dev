@@ -6,6 +6,9 @@
  * the bottom of the screen than a text row stretching across the top.
  * Desktop never sees this; `sm:hidden` below.
  */
+import { getSections } from "../../lib/content";
+
+const shown = new Set((await getSections()).map((s) => s.href));
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 
@@ -25,6 +28,22 @@ const tabClass =
     </svg>
     <span class="text-[10px] leading-none">home</span>
   </a>
+  {shown.has("/projects") && (
+    <a href="/projects" aria-current={isActive("/projects") ? "page" : undefined} class={tabClass}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.5 7.5h17v11.5h-17z"></path><path d="M8.5 7.5V5h7v2.5"></path>
+      </svg>
+      <span class="text-[10px] leading-none">projects</span>
+    </a>
+  )}
+  {shown.has("/notes") && (
+    <a href="/notes" aria-current={isActive("/notes") ? "page" : undefined} class={tabClass}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5.5 3.5h13v17h-13z"></path><path d="M8.5 8h7M8.5 12h7M8.5 16h4"></path>
+      </svg>
+      <span class="text-[10px] leading-none">notes</span>
+    </a>
+  )}
   <a href="/tools" aria-current={isActive("/tools") ? "page" : undefined} class={tabClass}>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
       <path d="M14.5 5.5a3.5 3.5 0 0 0-4.73 4.73L4.5 15.5a1.6 1.6 0 0 0 2.26 2.26l5.27-5.27a3.5 3.5 0 0 0 4.73-4.73L14.5 10l-2.76-2.76z"></path>
