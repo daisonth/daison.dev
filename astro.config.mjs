@@ -8,6 +8,8 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://daison.dev',
   integrations: [svelte()],
+  // Fetch a page when its link is pointed at, so it's there when the sheet turns.
+  prefetch: { prefetchAll: true },
 
   vite: {
     plugins: [tailwindcss()]

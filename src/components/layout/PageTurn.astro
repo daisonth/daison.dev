@@ -1,0 +1,55 @@
+---
+/**
+ * Going from page to page turns the sheet, like the notebook the site is drawn as. The browser does the work
+ * (cross-document view transitions; the look is in global.css under "Turning the page"). Browsers without it,
+ * and visitors who asked for less motion, simply get the next page.
+ *
+ * This only decides two things, and has to run in <head>, before the new page is first drawn:
+ * - which way to turn: back for the back button, for a section further left in the menu, or for going up a level
+ * - which project's title and picture (`data-piece="whopacked-title"`) are on both pages, so they can glide across
+ */
+import { getProjects, getSections } from "../../lib/content";
+
+const order = (await getSections()).map((s) => s.href);
+// The only project whose picture is on the home page too.
+const pictured = (await getProjects())[0]?.id;
+---
+
+<script is:inline define:vars={{ order, pictured }}>
+  (() => {
+    const place = (path) => order.indexOf(path === "/" ? "/" : `/${path.split("/")[1]}/`);
+    const depth = (path) => path.split("/").filter(Boolean).length;
+    const project = (path) => path.match(/^\/projects\/([^/]+)\//)?.[1];
+
+    // Names only the pieces of the project being opened or closed; the rest turn with the sheet.
+    function name(here, there, transition) {
+      const id = project(there) ?? project(here);
+      const list = project(there) ? here : there;
+      if (!id || (list !== "/" && list !== "/projects/")) return;
+      const both = [`${id}-title`, list === "/" && id === pictured && `${id}-picture`];
+      const pieces = [...document.querySelectorAll("[data-piece]")].filter((p) => both.includes(p.dataset.piece));
+      for (const piece of pieces) piece.style.viewTransitionName = piece.dataset.piece;
+      transition.finished.catch(() => {}).finally(() => {
+        for (const piece of pieces) piece.style.viewTransitionName = "";
+      });
+    }
+
+    addEventListener("pageswap", (e) => {
+      if (e.viewTransition && e.activation) name(location.pathname, new URL(e.activation.entry.url).pathname, e.viewTransition);
+    });
+
+    addEventListener("pagereveal", (e) => {
+      const from = window.navigation?.activation?.from?.url;
+      if (!e.viewTransition || !from) return;
+      const [was, now] = [new URL(from).pathname, location.pathname];
+      if (was === now) return e.viewTransition.skipTransition();
+      const { navigationType, entry, from: old } = window.navigation.activation;
+      const back =
+        navigationType === "traverse" ? entry.index < old.index
+        : place(was) === place(now) ? depth(now) < depth(was)
+        : place(now) < place(was) && depth(now) <= depth(was);
+      e.viewTransition.types?.add(back ? "back" : "forward");
+      name(now, was, e.viewTransition);
+    });
+  })();
+</script>

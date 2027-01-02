@@ -136,6 +136,9 @@ pending further direction — see root `CLAUDE.md`):
   motion effectively disabled; don't gate essential content behind it.
 - Favor animating things that reinforce the paper/ink metaphor (e.g. a
   border or underline "drawing in") over generic fade/slide-up patterns.
+- **Going to another page turns the sheet** (`PageTurn.astro`, styles at the end of `global.css`): forwards
+  or backwards, the menu stays put, and a project's title and picture glide to their new place. It's the
+  browser's own view transitions, so there's no library and links stay ordinary links.
 - **The wordmark** (`Logo.astro`) has the one playful bit: its red full stop hops over the letters when
   pointed at, and once per visit. Plain Web Animations, no GSAP.
 

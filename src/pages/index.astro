@@ -30,13 +30,14 @@ const notes = (await getNotes()).slice(0, 3);
             <Image
               src={first.data.image}
               alt={first.data.imageAlt}
+              data-piece={`${first.id}-picture`}
               widths={[480, 860, 1720]}
               sizes="(min-width: 60rem) 53rem, 100vw"
               loading="eager"
               class="h-auto w-full border border-ink/30"
             />
           )}
-          <h2 class="mt-6 text-2xl font-bold group-hover:text-red">{first.data.title}</h2>
+          <h2 data-piece={`${first.id}-title`} class="mt-6 w-fit text-2xl font-bold group-hover:text-red">{first.data.title}</h2>
           <p class="mt-2 max-w-xl text-ink/80">{first.data.description}</p>
         </a>
       </section>
@@ -51,7 +52,7 @@ const notes = (await getNotes()).slice(0, 3);
           others.map((project) => (
             <li>
               <a href={`/projects/${project.id}/`} class="group block">
-                <span class="underline group-hover:text-red">{project.data.title}</span>
+                <span data-piece={`${project.id}-title`} class="inline-block underline group-hover:text-red">{project.data.title}</span>
                 <span class="mt-1 block text-sm leading-6 text-ink/70">{project.data.description}</span>
               </a>
             </li>

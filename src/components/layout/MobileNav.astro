@@ -18,7 +18,7 @@ const tabClass =
 
 <nav
   aria-label="Primary"
-  class="paper bg-paper fixed inset-x-0 bottom-0 z-20 flex border-t border-ink/15 sm:hidden"
+  class="site-tabs paper bg-paper fixed inset-x-0 bottom-0 z-20 flex border-t border-ink/15 sm:hidden"
 >
   <a href="/" aria-current={isActive("/") ? "page" : undefined} class={tabClass}>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -28,7 +28,7 @@ const tabClass =
     </svg>
     <span class="text-[10px] leading-none">home</span>
   </a>
-  {shown.has("/projects") && (
+  {shown.has("/projects/") && (
     <a href="/projects/" aria-current={isActive("/projects") ? "page" : undefined} class={tabClass}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3.5 7.5h17v11.5h-17z"></path><path d="M8.5 7.5V5h7v2.5"></path>
@@ -36,7 +36,7 @@ const tabClass =
       <span class="text-[10px] leading-none">projects</span>
     </a>
   )}
-  {shown.has("/notes") && (
+  {shown.has("/notes/") && (
     <a href="/notes/" aria-current={isActive("/notes") ? "page" : undefined} class={tabClass}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M5.5 3.5h13v17h-13z"></path><path d="M8.5 8h7M8.5 12h7M8.5 16h4"></path>

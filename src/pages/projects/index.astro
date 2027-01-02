@@ -16,7 +16,7 @@ const projects = await getProjects();
           <li class="py-6">
             <a href={`/projects/${project.id}/`} class="group block">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 class="text-lg font-semibold group-hover:text-red">{project.data.title}</h2>
+                <h2 data-piece={`${project.id}-title`} class="w-fit text-lg font-semibold group-hover:text-red">{project.data.title}</h2>
                 <span class="font-mono text-xs text-ink/50">{formatDate(project.data.date)}</span>
               </div>
               <p class="mt-1 text-sm text-ink/70">{project.data.description}</p>
