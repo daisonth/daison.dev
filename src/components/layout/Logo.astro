@@ -1,0 +1,80 @@
+---
+/**
+ * The wordmark. Its full stop is a red ball: point at the name and it hops back over the letters, which give
+ * a little under it, then jumps home. It also does this once per visit, so phones see it too.
+ * Plain Web Animations, a few lines, so the nav doesn't pull in GSAP. Does nothing with reduced motion.
+ */
+const letters = [..."daison.dev"];
+---
+
+<a href="/" aria-label="daison.dev, home" data-logo class="text-sm font-bold tracking-tight uppercase">
+  {letters.map((l) => <span aria-hidden="true" class:list={["inline-block", l === "." && "text-red"]}>{l}</span>)}
+</a>
+
+<script>
+  const logo = document.querySelector<HTMLElement>("[data-logo]");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (logo) {
+    const letters = [...logo.querySelectorAll<HTMLElement>("span")];
+    const home = letters.findIndex((l) => l.textContent === ".");
+    const dot = letters[home];
+    let playing = false;
+
+    function play() {
+      if (!dot || playing || still.matches) return;
+      playing = true;
+      const size = parseFloat(getComputedStyle(dot).fontSize);
+      const top = -0.78 * size; // the dot rests on a capital letter
+      const at = (i: number) => letters[i]!.offsetLeft - dot.offsetLeft;
+
+      // Each hop: where it lands, how high it goes above the higher end, how long it takes.
+      const hops = [
+        ...Array.from({ length: home }, (_, n) => ({ to: home - 1 - n, high: n ? 0.45 : 0.3, ms: n ? 190 : 220 })),
+        { to: home, high: 1.2, ms: 600 },
+      ];
+      const total = hops.reduce((sum, h) => sum + h.ms, 0);
+      const frames: Keyframe[] = [];
+      let [x, y, t] = [0, 0, 0];
+      for (const hop of hops) {
+        const [toX, toY] = [at(hop.to), hop.to === home ? 0 : top];
+        const peak = Math.min(y, toY) - hop.high * size;
+        // A thrown ball: fast at the ends, slow at the top, which comes earlier when it lands higher than it left.
+        const [up, down] = [Math.sqrt(y - peak), Math.sqrt(toY - peak)];
+        for (let s = 0; s < 1; s += 1 / 12) {
+          const p = s * (up + down) - up;
+          frames.push({ offset: (t + s * hop.ms) / total, transform: `translate(${x + (toX - x) * s}px, ${peak + p * p}px)` });
+        }
+        [x, y, t] = [toX, toY, t + hop.ms];
+        if (hop.to !== home) {
+          letters[hop.to]!.animate(
+            [{ transform: "none" }, { transform: "translateY(0.16em)", offset: 0.3 }, { transform: "none" }],
+            { duration: 260, delay: t - 20, easing: "ease-out" },
+          );
+        }
+      }
+      frames.push({ offset: 1, transform: "none" });
+      dot.animate(frames, { duration: total }).finished
+        .then(() =>
+          dot.animate(
+            [{ transform: "none" }, { transform: "translateY(-0.2em)", easing: "ease-in" }, { transform: "none" }],
+            { duration: 200, easing: "ease-out" },
+          ).finished,
+        )
+        .catch(() => {})
+        .finally(() => (playing = false));
+    }
+
+    logo.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && play());
+    logo.addEventListener("focus", () => logo.matches(":focus-visible") && play());
+
+    try {
+      if (!sessionStorage.getItem("daison:hello")) {
+        sessionStorage.setItem("daison:hello", "1");
+        document.fonts.ready.then(() => setTimeout(play, 700));
+      }
+    } catch {
+      // Storage unavailable: it only plays when pointed at.
+    }
+  }
+</script>

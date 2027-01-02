@@ -136,6 +136,8 @@ pending further direction — see root `CLAUDE.md`):
   motion effectively disabled; don't gate essential content behind it.
 - Favor animating things that reinforce the paper/ink metaphor (e.g. a
   border or underline "drawing in") over generic fade/slide-up patterns.
+- **The wordmark** (`Logo.astro`) has the one playful bit: its red full stop hops over the letters when
+  pointed at, and once per visit. Plain Web Animations, no GSAP.
 
 ## Components
 
