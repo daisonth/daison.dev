@@ -4,6 +4,7 @@ description: An X-ray for pump.fun coins. It shows who is really behind a coin's
 date: 2026-12-29
 status: active
 url: https://whopacked.daison.dev
+repo: https://github.com/daisonth/whopacked
 image: ../../assets/projects/whopacked.png
 imageAlt: WhoPacked's front page. Each suitcase is a coin being traded, and the things inside it are the wallets that hold it.
 ---
@@ -33,3 +34,5 @@ a coin when someone opens it.
 
 It won't catch everyone. It can't tell you who owns a wallet, and a group that's careful enough to never repeat itself
 will get past it. But go and open a few suitcases. You'll look at those charts differently.
+
+The code is [on GitHub](https://github.com/daisonth/whopacked) if you want to see how it works.
